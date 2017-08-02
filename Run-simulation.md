@@ -12,6 +12,8 @@ Then, launch the orchestrator container.
 
     docker run -it --rm integrcity/orchestrator <rabbitmq_host_address> <config_file_path> <schedule_file_path>
 
+For the sake of simplicity, all the <config_file>, <schedule_file> and <wrap_file> have been already added to the orchestrator and fmu_node images. For next simulations, those files can be transfered to containers at run time by mounting volumes between host and containers, more on data management in containers [here](https://docs.docker.com/engine/tutorials/dockervolumes/).
+
 Finally, launch all the simulation nodes, specifying each time the path to the dedicated wrapper file. 
 
     docker run -d --rm integrcity/fmu_node <rabbitmq_host_address> <redis_host_address> <wrap_file_path>

@@ -1,8 +1,12 @@
-First, launch RabbitMQ (message broker) and Redis (results data base) containers.
+First, launch [RabbitMQ](https://hub.docker.com/_/rabbitmq/) (message broker) and [Redis](https://hub.docker.com/_/redis/) (results data base) containers.
 
     docker run -d --hostname my-rabbit -p 5672:5672 --name ict-rabbit rabbitmq:alpine
 
     docker run -d --hostname my-redis -p 6379:6379 --name ict-redis redis:alpine
+
+By specifying *image:alpine*, the chosen image will be based on [Alpine](https://alpinelinux.org/) which is a lightweight Linux distibution. Images based on Alpine are usually smaller than other distributions.
+
+The *-p 0000:9999* option allow us to link ports between containers (9999) and host (0000). 5672 and 6397 are the defaults ports for respectively RabbitMQ and Redis.
 
 Then, launch the orchestrator container.
 
@@ -12,6 +16,6 @@ Finally, launch all the simulation nodes, specifying each time the path to the d
 
     docker run -d --rm integrcity/fmu_node <rabbitmq_host_address> <redis_host_address> <wrap_file_path>
 
-The *-d* option allow to detach from the container, so it will run in background and logs will not be directly available. If you use the *-it* option, the container is launch in interactive mode and stay connected to the container. You will need to open a new terminal to run other containers.
+The *-d* option allow to detach from the container, so it will run in background and logs will not be directly available. If you use the *-it* option, the container is launch in interactive mode and stay connected to the container. You will need to open a new terminal to run other containers, more on *run* command options [here](https://docs.docker.com/engine/reference/run/).
 
 When all the simulation nodes have acknowledge to the orchestrator via the message broker, the simulation start.

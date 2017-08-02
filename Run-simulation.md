@@ -8,13 +8,13 @@ By specifying *image:alpine*, the chosen image will be based on [Alpine](https:/
 
 The *-p 0000:9999* option allow us to link ports between containers (9999) and host (0000). 5672 and 6397 are the defaults ports for respectively RabbitMQ and Redis.
 
-Then, launch the orchestrator container.
+Then, launch the orchestrator container specifying the RabbitMQ host address.
 
     docker run -it --rm integrcity/orchestrator <rabbitmq_host_address> <config_file_path> <schedule_file_path>
 
-For the sake of simplicity, all the <config_file>, <schedule_file> and <wrap_file> have been already added to the orchestrator and fmu_node images. For next simulations, those files can be transfered to containers at run time by mounting volumes between host and containers, more on data management in containers [here](https://docs.docker.com/engine/tutorials/dockervolumes/).
+For the sake of simplicity, all the <config_file>, <schedule_file> and <wrap_file> have been already added to the orchestrator and fmu_node images. For next simulations, those files can be transfered to containers at run time by mounting volumes between host and containers, more on data management in containers [here](https://docs.docker.com/engine/tutorials/dockervolumes/). To get the path for the different scenario files, please check the Dockerfiles used to create IntegrCiTy images [here](https://github.com/IntegrCiTy/Dockerfiles).
 
-Finally, launch all the simulation nodes, specifying each time the path to the dedicated wrapper file. 
+Finally, launch all the simulation nodes, specifying each time the path to the dedicated wrapper file, the RabbitMQ and the Redis host addresses. 
 
     docker run -d --rm integrcity/fmu_node <rabbitmq_host_address> <redis_host_address> <wrap_file_path>
 

@@ -20,7 +20,7 @@ For the sake of simplicity, all the <config_file>, <schedule_file> and <wrap_fil
 
 Finally, launch all the simulation nodes, specifying each time the name of the dedicated wrapper file, the RabbitMQ and the Redis host addresses via environment variables *--env* option (for now the two containers needs to be on the same host). 
 
-    docker run -d --rm integrcity/node --env ICT_HOST=<rabbitmq_redis_host_address> ICT_FILE=<wrap_file_name>
+    docker run -d --rm --env ICT_HOST=<rabbitmq_redis_host_address> ICT_FILE=<wrap_file_name> integrcity/node
 
 The *-d* option allow to detach from the container, so it will run in background and logs will not be directly available. If you use the *-it* option, the container is launch in interactive mode and stay connected to the container. You will need to open a new terminal to run other containers, more on *run* command options [here](https://docs.docker.com/engine/reference/run/).
 

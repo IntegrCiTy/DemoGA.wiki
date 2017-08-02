@@ -10,13 +10,13 @@ The *-p 0000:9999* option allow us to link ports between containers (9999) and h
 
 Then, launch the orchestrator container specifying the RabbitMQ host address.
 
-    docker run -it --rm integrcity/orchestrator <rabbitmq_host_address> <config_file_path> <schedule_file_path>
+    docker run -it --rm --env ICT_RUN_FILE=<schedule_file> ICT_SCE_FILE=<config_file> ICT_HOST=<rabbitmq_redis_host_address> integrcity/orchestrator
 
 For the sake of simplicity, all the <config_file>, <schedule_file> and <wrap_file> have been already added to the orchestrator and fmu_node images. For next simulations, those files can be transfered to containers at run time by mounting volumes between host and containers, more on data management in containers [here](https://docs.docker.com/engine/tutorials/dockervolumes/). To get the path for the different scenario files, please check the Dockerfiles used to create IntegrCiTy images [here](https://github.com/IntegrCiTy/Dockerfiles).
 
-Finally, launch all the simulation nodes, specifying each time the path to the dedicated wrapper file, the RabbitMQ and the Redis host addresses. 
+Finally, launch all the simulation nodes, specifying each time the path to the dedicated wrapper file, the RabbitMQ and the Redis host addresses via environment variables *--env* option (for now the two containers needs to be on the same host). 
 
-    docker run -d --rm integrcity/fmu_node <rabbitmq_host_address> <redis_host_address> <wrap_file_path>
+    docker run -d --rm integrcity/node --env ICT_HOST=<rabbitmq_redis_host_address> ICT_FILE=<wrap_file_name>
 
 The *-d* option allow to detach from the container, so it will run in background and logs will not be directly available. If you use the *-it* option, the container is launch in interactive mode and stay connected to the container. You will need to open a new terminal to run other containers, more on *run* command options [here](https://docs.docker.com/engine/reference/run/).
 

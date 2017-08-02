@@ -12,6 +12,10 @@ Then, launch the orchestrator container specifying the RabbitMQ host address.
 
     docker run -it --rm --env ICT_RUN_FILE=<schedule_file> ICT_SCE_FILE=<config_file> ICT_HOST=<rabbitmq_redis_host_address> integrcity/orchestrator
 
+For the DemoGA's scenario: 
+
+    docker run -it --rm --env ICT_RUN_FILE=run.json --env ICT_SCE_FILE=sce.json --env ICT_HOST=172.17.0.1 integrcity/orchestrator
+
 For the sake of simplicity, all the <config_file>, <schedule_file> and <wrap_file> have been already added to the orchestrator and fmu_node images. For next simulations, those files can be transfered to containers at run time by mounting volumes between host and containers, more on data management in containers [here](https://docs.docker.com/engine/tutorials/dockervolumes/). To get the path for the different scenario files, please check the Dockerfiles used to create IntegrCiTy images [here](https://github.com/IntegrCiTy/Dockerfiles).
 
 Finally, launch all the simulation nodes, specifying each time the path to the dedicated wrapper file, the RabbitMQ and the Redis host addresses via environment variables *--env* option (for now the two containers needs to be on the same host). 

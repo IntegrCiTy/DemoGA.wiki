@@ -24,7 +24,7 @@ Finally, launch all the simulation nodes, specifying each time the name of the d
 
 For the DemoGA's scenario: 
 
-    docker run -it --rm --env ICT_FILE=hp_central.py ICT_HOST=172.17.0.1 intergcity/node
+    docker run -it --rm --env ICT_FILE=hp_central.py ICT_HOST=172.17.0.1 integrcity/node
 
 The *-d* option allow to detach from the container, so it will run in background and logs will not be directly available. If you use the *-it* option, the container is launch in interactive mode and stay connected to the container. You will need to open a new terminal to run other containers, more on *run* command options [here](https://docs.docker.com/engine/reference/run/).
 

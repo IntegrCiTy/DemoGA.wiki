@@ -22,6 +22,9 @@ Finally, launch all the simulation nodes, specifying each time the name of the d
 
     docker run -d --rm --env ICT_HOST=<rabbitmq_redis_host_address> ICT_FILE=<wrap_file_name> integrcity/node
 
+For the DemoGA's scenario: 
+
+
 The *-d* option allow to detach from the container, so it will run in background and logs will not be directly available. If you use the *-it* option, the container is launch in interactive mode and stay connected to the container. You will need to open a new terminal to run other containers, more on *run* command options [here](https://docs.docker.com/engine/reference/run/).
 
 When all the simulation nodes have acknowledge to the orchestrator via the message broker, the simulation start.

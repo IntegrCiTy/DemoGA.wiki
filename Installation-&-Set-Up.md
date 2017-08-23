@@ -3,10 +3,6 @@ Docker installation: https://www.docker.com/community-edition
 
 For Ubuntu: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
 
-Or you can just:
-
-    sudo apt-get install docker.io
-
 For Windows: https://docs.docker.com/docker-for-windows/install/#install-docker-for-windows
 
 For Windows, Docker come in two ways:

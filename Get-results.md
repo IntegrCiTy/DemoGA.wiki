@@ -10,8 +10,8 @@ I wrote some code allowing to retrieve data following a pattern:
         list_of_keys = [key for key in r.keys(pref + '*' + pattern + '*') if 'time' not in str(key)]
         list_of_time = [key for key in r.keys(pref + '*' + pattern + '*time')]
 
-        res = {key.decode("utf-8").replace(pref + '_', ''): r.lrange(key, 0, -1) for key in list_of_keys}
-        time = {key.decode("utf-8").replace(pref + '_', '').replace('_time', ''): r.lrange(key, 0, -1) for key in   list_of_time}
+        res = {key.decode("utf-8").replace(pref + '_', ''): list(map(float, r.lrange(key, 0, -1))) for key in list_of_keys}
+        time = {key.decode("utf-8").replace(pref + '_', '').replace('_time', ''): list(map(float, r.lrange(key, 0, -1))) for key in   list_of_time}
 
         return res, time
 
